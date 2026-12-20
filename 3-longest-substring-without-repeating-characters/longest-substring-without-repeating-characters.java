@@ -1,24 +1,20 @@
 class Solution {
     public int lengthOfLongestSubstring(String s) {
-        Set<Character>set=new HashSet<>();
-        int maxLength=0;
-        int left=0;
-        for(int right=0;right<s.length();right++){
-           
-            if(!set.contains(s.charAt(right))){
-                set.add(s.charAt(right));
-                maxLength=Math.max(maxLength,right-left+1);
-                
-            }else{
-                while(s.charAt(left)!=s.charAt(right)){
-                    set.remove(s.charAt(left));
-                    left++;
-                }
-                set.remove(s.charAt(left));left++;
-                set.add(s.charAt(right));
+        int n = s.length();
+        int hash[] = new int[256];
+        Arrays.fill(hash,-1);
+        int l = 0;
+        int r = 0;
+        int maxLen = 0;
+        while(r < n){
+            if(hash[s.charAt(r)] != -1){
+                l = Math.max(l, hash[s.charAt(r)]+1);
             }
-            
+            int len = r-l+1;
+            maxLen = Math.max(maxLen , len);
+            hash[s.charAt(r)] = r;
+            r++;
         }
-        return maxLength;
+        return maxLen;
     }
 }
